@@ -1,0 +1,167 @@
+/* Padhai Ghar: Student Learning Resource Platform
+   5CS045 Week 1 Workshop.  */
+
+/* ---------- Theme colours  ---------- */
+:root {
+  --blue:       #1e4fd8;   
+  --dark-blue:  #0f2a7a;   
+  --light-blue: #e8f0fe;   
+  --mid-blue:   #bfd3f7;   
+  --white:      #ffffff;
+}
+
+/* ---------- Basic styles ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--dark-blue);
+  background: var(--white);
+}
+
+img, video { max-width: 100%; display: block; }
+
+h1, h2, h3 { font-family: Georgia, serif; margin: 0 0 0.5rem; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.2rem; }
+
+a { color: var(--blue); }
+a:hover { color: var(--dark-blue); }
+
+/* ---------- Header ---------- */
+header {
+  background: var(--blue);
+  color: var(--white);
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+.brand { font-size: 2.4rem; margin: 0; }
+.tagline { margin: 0.3rem 0 0; color: var(--light-blue); }
+
+/* ---------- Navigation (Flexbox) ---------- */
+nav { background: var(--dark-blue); }
+
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0.8rem 1rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+.nav-links a {
+  color: var(--white);
+  text-decoration: none;
+  padding: 0.3rem 0.2rem;
+  border-bottom: 3px solid transparent;
+}
+.nav-links a:hover { color: var(--white); border-bottom-color: var(--white); }
+
+/* ---------- Page layout: main + sidebar (CSS Grid) ---------- */
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 2rem;
+}
+
+main section {
+  background: var(--white);
+  border: 2px solid var(--mid-blue);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ---------- Intro (Flexbox) ---------- */
+.intro {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.intro figure { flex: 1; margin: 0; }
+.intro-text { flex: 1; }
+figcaption { font-size: 0.9rem; color: var(--blue); margin-top: 0.5rem; }
+
+.button {
+  display: inline-block;
+  background: var(--blue);
+  color: var(--white);
+  text-decoration: none;
+  padding: 0.7rem 1.3rem;
+}
+.button:hover { background: var(--dark-blue); color: var(--white); }
+
+/* ---------- Course cards (CSS Grid) ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.card {
+  border: 2px solid var(--mid-blue);
+  background: var(--white);
+  padding: 1rem;
+}
+.card img { margin-bottom: 0.8rem; }
+.card:hover { border-color: var(--blue); background: var(--light-blue); }
+
+/* ---------- Study materials, video, audio ---------- */
+article ol, article ul { padding-left: 1.3rem; }
+video { width: 100%; max-width: 600px; background: var(--dark-blue); }
+audio { width: 100%; max-width: 500px; }
+
+/* ---------- Sidebar ---------- */
+aside {
+  background: var(--light-blue);
+  border: 2px solid var(--blue);
+  padding: 1.2rem;
+  align-self: start;
+}
+aside h2 { font-size: 1.3rem; border-bottom: 2px solid var(--blue); padding-bottom: 0.3rem; }
+aside ul { padding-left: 1.2rem; margin: 0 0 1.5rem; }
+aside a { color: var(--blue); }
+aside a:hover { color: var(--dark-blue); }
+
+/* ---------- Footer (CSS Grid) ---------- */
+footer {
+  background: var(--blue);
+  color: var(--white);
+  padding: 2rem 1rem;
+}
+.footer-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+.footer-about { grid-column: span 2; }
+footer h2 { font-size: 1.2rem; }
+footer ul { list-style: none; margin: 0; padding: 0; }
+footer a { color: var(--white); }
+footer a:hover { color: var(--mid-blue); }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 768px) {
+  .page { grid-template-columns: 1fr; }          /* sidebar goes below */
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 480px) {
+  .brand { font-size: 1.8rem; }
+  .nav-links { flex-direction: column; gap: 0.3rem; }
+  .intro { flex-direction: column; }
+  .cards { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-about { grid-column: span 1; }
+}
